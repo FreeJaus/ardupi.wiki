@@ -42,6 +42,11 @@ Conectamos un conversor en cada PC y unimos directamente los pines GND y de form
 
 ## Programación de sketches en Arduino Pro Mini (con bootloader precargado)
 
+- Pro Mini
+ RAW. For supplying a raw voltage to the board.
+ VCC. The regulated 3.3 or 5 volt supply.
+ GND. Ground pins. 
+
 El número y orden de los pines no coincide, por lo que debe prestarse atención al realizar las conexiones. En el apartado "reinicio automático" se analiza más en profundidad este hecho.
 
 El Arduino Pro Mini dispone de un cabezal de seis pines en uno de sus laterales pensado para su programación. Siguiendo el ejemplo del caso anterior, conectamos directamente los pines GND del conversor y el cabezal mencionado. Asimismo, unimos de forma cruzada los pines RX y TX. Por último, conectamos VCC al pin 5.0v o 3.3v, dependiendo del modelo concreto de Arduino Pro Mini utilizado (en estas pruebas se ha utilizado el de 5v y 16MHz con microcontrolador ATMEGA 328P). Podemos utilizar un conector de tres pines para conectar VCC/TX/RX y un cable adicional para conectar GND (que esta en otra posición).
