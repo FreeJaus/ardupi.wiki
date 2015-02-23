@@ -92,6 +92,7 @@ La función del ISP es gestionar el reinicio y la configuración del micro al mi
 * http://arduino.cc/en/pmwiki.php?n=Tutorial/ArduinoISP
 * http://www.open-electronics.org/arduino-isp-in-system-programming-and-stand-alone-circuits/
 * http://www.instructables.com/id/Turn-Your-Arduino-Into-an-ISP/
+* https://www.youtube.com/watch?v=muP1dp73Mdg
 
 Sea con un ISP de ATMEL o con ArduinoISP, el proceso a seguir es el habitual para la familia AVR:
 
