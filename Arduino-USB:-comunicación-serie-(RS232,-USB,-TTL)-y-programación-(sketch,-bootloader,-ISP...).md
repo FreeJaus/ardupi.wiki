@@ -1,3 +1,10 @@
+# Conversor RS232-TTL basado en MAX232
+
+En caso de disponer de puerto serie RS232 en el equipo, se puede utilizar un cable con conectores DB9 o IDC10F y un MAX232:
+
+* http://www.ti.com/lit/ds/symlink/max232.pdf
+* https://www.sparkfun.com/products/13029
+
 # Conversor USB-TTL basado en PL2303
 
 El modelo con el que se han realizado las pruebas es el siguiente (no dispone de línea DTR y provee tanto 5.0v como 3.3v):
