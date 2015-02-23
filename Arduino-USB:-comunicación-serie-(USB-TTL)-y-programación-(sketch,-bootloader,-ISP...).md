@@ -49,18 +49,18 @@ Conectamos un conversor en cada PC y unimos directamente los pines GND y de form
 
 El número y orden de los pines no coincide, por lo que debe prestarse atención al realizar las conexiones. En el apartado "reinicio automático" se analiza más en profundidad este hecho.
 
-El Arduino Pro Mini dispone de un cabezal de seis pines en uno de sus laterales pensado para su programación. Siguiendo el ejemplo del caso anterior, conectamos directamente los pines GND del conversor y el cabezal mencionado. Asimismo, unimos de forma cruzada los pines RX y TX. Por último, conectamos VCC al pin 5.0v o 3.3v, dependiendo del modelo concreto de Arduino Pro Mini utilizado (en estas pruebas se ha utilizado el de 5v y 16MHz con microcontrolador ATMEGA 328P). Podemos utilizar un conector de tres pines para conectar VCC/TX/RX y un cable adicional para conectar GND (que esta en otra posición).
+El Arduino Pro Mini dispone de un cabezal de seis pines en uno de sus laterales pensado para su programación. Siguiendo el ejemplo del caso anterior, conectamos directamente los pines GND del conversor y el cabezal mencionado. Asimismo, unimos de forma cruzada los pines RX y TX. Por último, conectamos VCC al pin 5.0v o 3.3v, dependiendo del modelo concreto de Arduino Pro Mini utilizado (en estas pruebas se ha utilizado el de 5v y 16MHz con microcontrolador ATMEGA 328P). Podemos utilizar un conector de tres pines para conectar VCC/TX/RX y un cable adicional para conectar GND (que esta en otra posición). El pin BLK del conector de seis pines se utiliza para el control de flujo de transmisión por hardware. En caso de que el conversor USB-TTL dispusiera del pin DSR/CTS correspondiente, podríamos conectarlo a GND, ya que al programar no se utiliza.
 
 NOTA: no se han analizado las implicaciones de utilizar un modelo con frecuencia de reloj diferente (8MHz o 20MHz). En el caso de la alimentación, los niveles TTL son válidos en cualquiera de los casos.
 
 ProMini USB-TTL
 
-BLK --- GND (falta añadir explicación, ¿por qué?)
+BLK -        
 GND --- GND
 VCC --- 5.0v
 RXI --- TXD
 TXO --- RXD
-GRN -      (está conectado a la línea de reset a través de un condensador, ¿debería fijarse a GND o VCC? ¿qué efectos puede tener dejarlo al aire?)
+GRN -      (está conectado a la línea de reset a través de un condensador, puede dejarse al aire)
  
 El bootloader es un pequeño fragmento de software que se inicializa en primer lugar tras arrancar el dispositivo (o al reiniciarlo). En el caso de Arduino, el bootloader (http://arduino.cc/en/pmwiki.php?n=Main/ArduinoBoardProMini) decide entre cargar un nuevo "sketch" a través de los puertos RX y TX (uart) (de acuerdo con el protocolo STK500 http://www.atmel.com/Images/doc2525.pdf) o ejecutar directamente el "sketch" contenido en memoria (programado previamente). Por lo tanto, cada vez que se requiere cargar un nuevo sketch es necesario mantener activo el reset justo hasta que se inicie la transferencia, de forma que al arrancar el Arduino Pro Mini lo primero que vea el bootloader sea una petición de escritura. El proceso de escritura de un sketch acepta cierta latencia (espera un tiempo determinado para que el Arduino pueda responder), pero requiere atención. Si soltamos el botón de reset antes de tiempo, el Arduino cargará el programa previamente grabado, ignorando la petición de escritura. Si, por el contrario, mantenemos el reset pulsado demasiado tiempo, el proceso de programación entenderá que no hay ningún Arduino disponible y mostrará un error de comunicación.
 
